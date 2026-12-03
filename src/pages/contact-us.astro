@@ -18,12 +18,12 @@ const forms = [
   {
     title: "\uD83D\uDC76 Infant Intake",
     description: "Submit pediatric intake details for infant appointments.",
-    href: "/intake/infant",
+    href: "https://ihs.app.ordinistechnologies.com/forms/infant-intake",
   },
   {
     title: "\uD83E\uDDFE United Healthcare Summary",
     description: "Provide insurance-specific intake information for United Healthcare.",
-    href: "/intake/uhc",
+    href: "https://ihs.app.ordinistechnologies.com/forms/united-healthcare",
   },
   {
     title: "\u26A1 VZ8 Consultation Intake",
@@ -33,7 +33,8 @@ const forms = [
   {
     title: "\u2709 Quick Contact",
     description: "Send a quick message to our team for scheduling or general questions.",
-    href: "/intake/contact",
+    href: "https://ihs.app.ordinistechnologies.com/forms/quick-contact",
+    event: "cta_click",
   },
 ];
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.state} ${siteConfig.address.zip}`)}`;
@@ -66,7 +67,7 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${enco
           <a
             class="btn btn-primary"
             href={form.href}
-            data-ordinis-event={form.href === "/intake/contact" ? "cta_click" : "appointment_request"}
+            data-ordinis-event={form.event ?? "appointment_request"}
             data-ordinis-value={form.title}
           >
             Open Form
